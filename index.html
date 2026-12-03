@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meridian Capital — Banque d'investissement & financement en ligne</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#060c16;--bg-2:#0a1322;--card:rgba(255,255,255,.035);--card-2:rgba(255,255,255,.06);
+    --border:rgba(255,255,255,.09);--border-strong:rgba(255,255,255,.16);
+    --text:#e9eefb;--muted:#8b9ab7;--accent:#00d9a3;--accent-soft:rgba(0,217,163,.12);
+    --gold:#e0bd63;--danger:#ff6b6b;--radius:18px;--shadow:0 24px 60px -20px rgba(0,0,0,.75);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;background:radial-gradient(900px 500px at 12% -8%,rgba(0,217,163,.13),transparent 60%),radial-gradient(800px 500px at 92% 0%,rgba(224,189,99,.09),transparent 60%),radial-gradient(700px 600px at 50% 110%,rgba(56,110,255,.10),transparent 60%);pointer-events:none;z-index:0}
+  img,svg{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer}
+  .container{width:min(1180px,92vw);margin-inline:auto;position:relative;z-index:1}
+
+  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(6,12,22,.72);border-bottom:1px solid var(--border)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px 0}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.02em;font-size:1.05rem}
+  .brand-mark{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,var(--accent),#048f6e);color:#04140f;font-weight:800;font-size:1.05rem;box-shadow:0 8px 22px -8px rgba(0,217,163,.7)}
+  .brand small{display:block;font-size:.62rem;letter-spacing:.22em;color:var(--muted);font-weight:600}
+  .nav-links{display:flex;gap:30px;font-size:.9rem;color:var(--muted);font-weight:500}
+  .nav-links a{transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{display:flex;align-items:center;gap:12px}
+
+  .btn{border:none;border-radius:11px;padding:12px 20px;font-size:.88rem;font-weight:700;transition:transform .18s ease,box-shadow .18s ease,background .18s;display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:linear-gradient(145deg,var(--accent),#04b184);color:#03130f;box-shadow:0 12px 28px -12px rgba(0,217,163,.85)}
+  .btn-primary:hover{box-shadow:0 16px 34px -12px rgba(0,217,163,1);transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border-strong)}
+  .btn-ghost:hover{background:var(--card-2)}
+  .btn-danger{background:rgba(255,107,107,.12);color:#ffa8a8;border:1px solid rgba(255,107,107,.3)}
+  .btn-danger:hover{background:rgba(255,107,107,.2)}
+  .btn-sm{padding:8px 14px;font-size:.78rem;border-radius:9px}
+
+  .hero{padding:84px 0 64px;display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+  .pill{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:999px;font-size:.76rem;font-weight:700;background:var(--accent-soft);color:var(--accent);border:1px solid rgba(0,217,163,.28);letter-spacing:.02em}
+  .dot-live{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(0,217,163,.7);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,217,163,.6)}70%{box-shadow:0 0 0 10px rgba(0,217,163,0)}100%{box-shadow:0 0 0 0 rgba(0,217,163,0)}}
+  h1{font-size:clamp(2.2rem,4.4vw,3.4rem);line-height:1.08;letter-spacing:-.035em;margin:22px 0 18px;font-weight:800}
+  h1 em{font-style:normal;background:linear-gradient(100deg,var(--accent),#7ef2d0 45%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{color:var(--muted);font-size:1.06rem;max-width:520px}
+  .hero-actions{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+  .hero-trust{display:flex;gap:26px;margin-top:38px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+  .hero-trust span{display:flex;align-items:center;gap:8px}
+  .check{width:17px;height:17px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent);font-size:.62rem;font-weight:800}
+
+  .hero-card{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--border);border-radius:24px;padding:26px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .hero-card::after{content:"";position:absolute;inset:-40% -40% auto auto;width:260px;height:260px;background:radial-gradient(circle,rgba(0,217,163,.22),transparent 70%);pointer-events:none}
+  .hc-top{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1}
+  .hc-label{font-size:.75rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+  .hc-balance{font-size:2.1rem;font-weight:800;letter-spacing:-.03em;margin-top:6px}
+  .hc-balance small{font-size:.9rem;color:var(--muted);font-weight:600}
+  .hc-badge{font-size:.7rem;font-weight:800;color:var(--accent);background:var(--accent-soft);padding:5px 11px;border-radius:8px}
+  .spark{margin:22px 0 6px}
+  .hc-rows{display:grid;gap:10px;margin-top:18px;position:relative;z-index:1}
+  .hc-row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:rgba(255,255,255,.035);border:1px solid var(--border);padding:11px 14px;border-radius:12px;font-size:.83rem}
+  .hc-row b{font-weight:700}
+  .hc-row span{color:var(--muted);font-size:.78rem}
+  .tag{font-size:.68rem;font-weight:800;padding:3px 9px;border-radius:6px;letter-spacing:.03em}
+  .tag-ok{background:rgba(0,217,163,.15);color:var(--accent)}
+  .tag-run{background:rgba(224,189,99,.15);color:var(--gold)}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin:20px 0 90px}
+  .stat{background:var(--bg-2);padding:26px 22px}
+  .stat b{display:block;font-size:1.65rem;font-weight:800;letter-spacing:-.03em}
+  .stat span{font-size:.78rem;color:var(--muted);font-weight:500}
+
+  .section{padding:80px 0}
+  .section-head{max-width:660px;margin-bottom:46px}
+  .eyebrow{font-size:.75rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;display:block}
+  h2{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.15;letter-spacing:-.03em;font-weight:800;margin-bottom:14px}
+  .section-head p{color:var(--muted);font-size:1rem}
+
+  .track-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:26px;align-items:start}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px}
+  .track-form label{display:block;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:11px}
+  .track-form .field-group{margin-bottom:16px}
+  .input-row{display:flex;gap:10px}
+  .input-row input{flex:1;min-width:0;background:rgba(0,0,0,.35);border:1px solid var(--border-strong);border-radius:11px;padding:13px 15px;color:var(--text);font-size:.92rem;font-weight:600;font-family:inherit;letter-spacing:.04em;transition:border-color .2s,box-shadow .2s}
+  .input-row input::placeholder{color:#4d5c78;font-weight:500;letter-spacing:.02em}
+  .input-row input:focus{outline:none;border-color:rgba(0,217,163,.6);box-shadow:0 0 0 4px rgba(0,217,163,.12)}
+  .input-row input.invalid{border-color:rgba(255,107,107,.7);box-shadow:0 0 0 4px rgba(255,107,107,.12)}
+  .hint{font-size:.78rem;color:var(--muted);margin-top:13px}
+  .req{color:var(--danger);font-weight:800;margin-left:2px}
+  .link-btn{background:none;border:none;color:var(--accent);font-weight:700;font-size:inherit;padding:0;border-bottom:1px dashed rgba(0,217,163,.5)}
+  .link-btn:hover{color:#7ef2d0}
+  .track-error{margin-top:16px;padding:12px 14px;border-radius:10px;font-size:.83rem;font-weight:600;background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.3);color:#ffa8a8}
+  .facts{list-style:none;margin-top:26px;padding-top:22px;border-top:1px solid var(--border);display:grid;gap:14px}
+  .facts li{display:flex;gap:11px;font-size:.84rem;color:var(--muted)}
+  .facts li b{color:var(--text);font-weight:700}
+  .facts .ico{flex:0 0 26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:.72rem}
+
+  .track-result{min-height:390px;display:flex;flex-direction:column}
+  .empty-state{margin:auto;text-align:center;color:var(--muted);max-width:330px;padding:30px 0}
+  .empty-state .big{width:64px;height:64px;border-radius:18px;margin:0 auto 18px;display:grid;place-items:center;font-size:1.5rem;background:var(--card-2);border:1px solid var(--border)}
+  .empty-state h4{color:var(--text);font-size:1rem;margin-bottom:6px;font-weight:700}
+  .empty-state p{font-size:.84rem}
+
+  .res-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid var(--border)}
+  .res-ref{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .res-amount{font-size:1.8rem;font-weight:800;letter-spacing:-.03em;margin-top:4px}
+  .res-meta{font-size:.8rem;color:var(--muted);margin-top:4px}
+  .res-meta b{color:var(--text);font-weight:600}
+  .status-pill{align-self:flex-start;font-size:.72rem;font-weight:800;padding:7px 13px;border-radius:999px;background:rgba(224,189,99,.14);color:var(--gold);border:1px solid rgba(224,189,99,.3);letter-spacing:.03em;white-space:nowrap}
+  .status-pill.done{background:rgba(0,217,163,.14);color:var(--accent);border-color:rgba(0,217,163,.3)}
+
+  .progress-wrap{margin:22px 0 6px}
+  .progress-top{display:flex;justify-content:space-between;font-size:.76rem;color:var(--muted);font-weight:600;margin-bottom:8px}
+  .progress-top b{color:var(--text);font-variant-numeric:tabular-nums}
+  .progress-bar{height:7px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+  .progress-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),#7ef2d0);width:0;box-shadow:0 0 14px rgba(0,217,163,.55);transition:width .4s ease}
+
+  .timeline{margin-top:26px;position:relative;padding-left:34px}
+  .timeline::before{content:"";position:absolute;left:11px;top:8px;bottom:14px;width:2px;background:linear-gradient(180deg,var(--accent) 0%,rgba(255,255,255,.1) 100%);opacity:.55;border-radius:2px}
+  .step{position:relative;padding-bottom:24px}
+  .step:last-child{padding-bottom:0}
+  .step .node{position:absolute;left:-34px;top:2px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.62rem;font-weight:900;background:var(--bg-2);border:2px solid var(--border-strong);color:var(--muted);transition:all .3s}
+  .step.done .node{background:var(--accent);border-color:var(--accent);color:#03130f;box-shadow:0 0 16px rgba(0,217,163,.45)}
+  .step.active .node{background:var(--bg-2);border-color:var(--gold);color:var(--gold);box-shadow:0 0 0 0 rgba(224,189,99,.5);animation:pulse-gold 2s infinite}
+  @keyframes pulse-gold{0%{box-shadow:0 0 0 0 rgba(224,189,99,.5)}70%{box-shadow:0 0 0 9px rgba(224,189,99,0)}100%{box-shadow:0 0 0 0 rgba(224,189,99,0)}}
+  .step h5{font-size:.9rem;font-weight:700;margin-bottom:2px}
+  .step.pending h5{color:var(--muted);font-weight:600}
+  .step .when{font-size:.76rem;color:var(--muted)}
+  .step.active .when{color:var(--gold);font-weight:600}
+
+  .res-foot{margin-top:auto;padding-top:20px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:.76rem;color:var(--muted)}
+  .res-foot button{background:var(--card-2);border:1px solid var(--border-strong);color:var(--text);padding:8px 14px;border-radius:9px;font-size:.76rem;font-weight:700}
+  .res-foot button:hover{background:rgba(255,255,255,.1)}
+
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .svc{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;transition:transform .25s,border-color .25s,background .25s}
+  .svc:hover{transform:translateY(-4px);border-color:rgba(0,217,163,.35);background:var(--card-2)}
+  .svc .icon{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;margin-bottom:18px;background:linear-gradient(145deg,rgba(0,217,163,.2),rgba(0,217,163,.05));border:1px solid rgba(0,217,163,.25);font-size:1.15rem}
+  .svc h3{font-size:1.02rem;font-weight:700;margin-bottom:8px}
+  .svc p{font-size:.86rem;color:var(--muted)}
+
+  .demande-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:26px;align-items:start}
+  .type-toggle{display:flex;gap:6px;background:rgba(0,0,0,.3);padding:5px;border-radius:11px;margin-bottom:22px;border:1px solid var(--border)}
+  .type-btn{flex:1;padding:10px;border:none;background:transparent;color:var(--muted);font-weight:700;font-size:.85rem;border-radius:8px;transition:all .2s}
+  .type-btn.active{background:var(--accent);color:#03130f;box-shadow:0 4px 12px -4px rgba(0,217,163,.6)}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+  .field input,.field select{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--border-strong);border-radius:10px;padding:11px 14px;color:var(--text);font-size:.9rem;font-family:inherit;font-weight:500;transition:border-color .2s,box-shadow .2s}
+  .field input:focus,.field select:focus{outline:none;border-color:rgba(0,217,163,.6);box-shadow:0 0 0 4px rgba(0,217,163,.12)}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .demande-success{background:rgba(0,217,163,.1);border:1px solid rgba(0,217,163,.35);color:#a8f5db;font-size:.85rem;padding:14px 16px;border-radius:11px;margin-bottom:18px;line-height:1.55}
+  .demande-success b{color:var(--accent)}
+  .demande-success code{background:rgba(0,0,0,.3);padding:2px 6px;border-radius:5px;font-size:.85em;color:var(--accent);font-weight:800}
+
+  .amort-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+  .amort-sum-item{background:rgba(0,217,163,.06);border:1px solid rgba(0,217,163,.2);border-radius:11px;padding:14px}
+  .amort-sum-item .lbl{font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700;margin-bottom:5px}
+  .amort-sum-item .val{font-size:1.05rem;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+
+  .amort-scroll{max-height:440px;overflow-y:auto;border-radius:12px;border:1px solid var(--border);background:rgba(0,0,0,.2)}
+  .amort-table{width:100%;border-collapse:collapse;font-size:.8rem}
+  .amort-table th{text-align:right;padding:11px 12px;background:rgba(255,255,255,.05);font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:800;position:sticky;top:0;z-index:1;border-bottom:1px solid var(--border)}
+  .amort-table th:first-child,.amort-table td:first-child{text-align:left}
+  .amort-table td{padding:9px 12px;border-top:1px solid var(--border);text-align:right;font-variant-numeric:tabular-nums;color:var(--text)}
+  .amort-table tbody tr:hover td{background:rgba(0,217,163,.05)}
+  .amort-table tbody tr:nth-child(even) td{background:rgba(255,255,255,.015)}
+  .amort-table tbody tr:nth-child(even):hover td{background:rgba(0,217,163,.05)}
+  .amort-empty{padding:30px 20px;text-align:center;color:var(--muted);font-size:.85rem}
+
+  .cta{margin:40px 0 0;padding:52px 44px;border-radius:26px;text-align:center;background:linear-gradient(150deg,rgba(0,217,163,.16),rgba(224,189,99,.07) 60%,transparent);border:1px solid rgba(0,217,163,.22)}
+  .cta h2{margin-bottom:12px}
+  .cta p{color:var(--muted);max-width:520px;margin:0 auto 26px}
+  .cta .hero-actions{justify-content:center;margin-top:0}
+
+  /* CONTACT FORM */
+  .contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:26px;align-items:start;margin-bottom:44px}
+  .contact-info{display:grid;gap:16px}
+  .contact-info-item{display:flex;gap:14px;align-items:flex-start}
+  .contact-info-item .ico{flex:0 0 42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:1.05rem;border:1px solid rgba(0,217,163,.25)}
+  .contact-info-item h5{font-size:.92rem;font-weight:700;margin-bottom:2px}
+  .contact-info-item p{font-size:.84rem;color:var(--muted)}
+  .contact-success{background:rgba(0,217,163,.1);border:1px solid rgba(0,217,163,.35);color:#a8f5db;font-size:.85rem;padding:14px 16px;border-radius:11px;margin-bottom:18px;line-height:1.55}
+  .contact-success b{color:var(--accent)}
+  .field textarea{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--border-strong);border-radius:10px;padding:11px 14px;color:var(--text);font-size:.9rem;font-family:inherit;font-weight:500;resize:vertical;min-height:130px;transition:border-color .2s,box-shadow .2s}
+  .field textarea:focus{outline:none;border-color:rgba(0,217,163,.6);box-shadow:0 0 0 4px rgba(0,217,163,.12)}
+
+  footer{border-top:1px solid var(--border);margin-top:90px;padding:52px 0 30px;position:relative;z-index:1}
+  .foot-grid{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:40px}
+  .foot-grid p{font-size:.83rem;color:var(--muted);margin-top:14px;max-width:280px}
+  .foot-col h6{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;font-weight:800}
+  .foot-col a{display:block;font-size:.86rem;color:var(--text);opacity:.8;margin-bottom:11px;transition:opacity .2s,color .2s}
+  .foot-col a:hover{opacity:1;color:var(--accent)}
+  .foot-bottom{margin-top:44px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.78rem;color:var(--muted);align-items:center}
+
+  .admin-overlay{position:fixed;inset:0;z-index:200;background:rgba(3,7,14,.88);backdrop-filter:blur(10px);display:flex;align-items:flex-start;justify-content:center;padding:24px;overflow-y:auto}
+  .admin-overlay[hidden]{display:none}
+  .admin-panel{width:min(980px,100%);background:#0b1422;border:1px solid var(--border-strong);border-radius:22px;box-shadow:0 40px 120px -30px rgba(0,0,0,.95);padding:30px;margin:auto}
+  .admin-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--border);margin-bottom:22px}
+  .admin-head h2{font-size:1.35rem;margin:0 0 4px}
+  .admin-head p{font-size:.82rem;color:var(--muted);max-width:580px}
+  .admin-close{background:var(--card-2);border:1px solid var(--border-strong);color:var(--text);width:36px;height:36px;border-radius:10px;font-size:1rem;display:grid;place-items:center;flex-shrink:0}
+  .admin-close:hover{background:rgba(255,255,255,.1)}
+  .admin-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+  .admin-note{background:rgba(224,189,99,.08);border:1px solid rgba(224,189,99,.25);color:#e8d59a;font-size:.8rem;padding:12px 16px;border-radius:10px;margin-bottom:22px;line-height:1.55}
+  .admin-note b{color:var(--gold)}
+
+  .admin-settings{background:rgba(0,217,163,.05);border:1px solid rgba(0,217,163,.25);border-radius:14px;padding:20px;margin-bottom:22px}
+  .admin-settings h4{font-size:.95rem;margin-bottom:14px;color:var(--accent)}
+  .admin-settings .admin-fields{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .admin-settings label{display:block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:6px}
+  .admin-settings input{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--border-strong);border-radius:8px;padding:9px 12px;color:var(--text);font-size:.85rem;font-family:inherit;font-weight:600}
+  .admin-settings input:focus{outline:none;border-color:rgba(0,217,163,.6)}
+  .admin-settings .note{font-size:.74rem;color:var(--muted);margin-top:12px;line-height:1.5}
+
+  .admin-list{display:grid;gap:16px}
+  .admin-item{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px}
+  .admin-item-head{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+  .admin-item-head .admin-ref{flex:1;background:rgba(0,0,0,.35);border:1px solid var(--border-strong);border-radius:9px;padding:9px 13px;color:var(--accent);font-weight:800;font-size:.9rem;letter-spacing:.03em;font-family:inherit}
+  .admin-item-head .admin-ref:focus{outline:none;border-color:rgba(0,217,163,.6)}
+  .admin-del{background:rgba(255,107,107,.12);border:1px solid rgba(255,107,107,.3);color:#ffa8a8;width:36px;height:36px;border-radius:9px;font-size:.95rem;display:grid;place-items:center;flex-shrink:0}
+  .admin-del:hover{background:rgba(255,107,107,.22)}
+
+  .admin-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+  .admin-fields label{display:block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:6px}
+  .admin-fields input{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--border-strong);border-radius:8px;padding:9px 12px;color:var(--text);font-size:.85rem;font-family:inherit;font-weight:500}
+  .admin-fields input:focus{outline:none;border-color:rgba(0,217,163,.6)}
+  .admin-fields .full{grid-column:1/-1}
+
+  .admin-code-row{
+    background:rgba(224,189,99,.06);
+    border:1px solid rgba(224,189,99,.28);
+    border-radius:11px;
+    padding:12px 14px;
+    margin-bottom:16px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .admin-code-row label{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:800;flex-shrink:0}
+  .admin-code-row input{flex:1;min-width:120px;background:rgba(0,0,0,.5);border:1px solid rgba(224,189,99,.4);border-radius:8px;padding:9px 12px;color:var(--gold);font-weight:800;font-size:.92rem;letter-spacing:.14em;font-family:ui-monospace,Menlo,Consolas,monospace;text-align:center;text-transform:uppercase}
+  .admin-code-row input:focus{outline:none;border-color:rgba(224,189,99,.8);box-shadow:0 0 0 3px rgba(224,189,99,.15)}
+  .admin-code-row .copy-code{background:rgba(224,189,99,.15);border:1px solid rgba(224,189,99,.35);color:var(--gold);padding:8px 12px;border-radius:8px;font-size:.72rem;font-weight:800;white-space:nowrap}
+  .admin-code-row .copy-code:hover{background:rgba(224,189,99,.25)}
+  .admin-code-row .regen-code{background:rgba(0,217,163,.12);border:1px solid rgba(0,217,163,.3);color:var(--accent);padding:8px 12px;border-radius:8px;font-size:.72rem;font-weight:800}
+  .admin-code-row .regen-code:hover{background:rgba(0,217,163,.22)}
+
+  .admin-progress{background:rgba(0,217,163,.06);border:1px solid rgba(0,217,163,.2);border-radius:11px;padding:14px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .admin-progress .lbl{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:800;flex-shrink:0}
+  .admin-progress input[type=range]{flex:1;min-width:140px;accent-color:var(--accent);height:5px;cursor:pointer}
+  .admin-progress input[type=number]{width:74px;background:rgba(0,0,0,.4);border:1px solid var(--border-strong);border-radius:8px;padding:7px 10px;color:var(--text);font-weight:800;font-size:.9rem;font-family:inherit;text-align:center}
+  .admin-progress input[type=number]:focus{outline:none;border-color:rgba(0,217,163,.6)}
+  .admin-progress .pct{color:var(--accent);font-weight:800;font-size:.9rem}
+
+  .admin-add-form{background:rgba(0,217,163,.05);border:1px dashed rgba(0,217,163,.4);border-radius:14px;padding:20px;margin-bottom:22px}
+  .admin-add-form h4{font-size:.95rem;margin-bottom:16px;color:var(--accent)}
+  .admin-add-form .admin-fields{grid-template-columns:1fr 1fr 1fr}
+  .admin-add-actions{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap}
+
+  .admin-export{margin-top:22px}
+  .admin-export textarea{width:100%;min-height:280px;background:rgba(0,0,0,.45);border:1px solid var(--border-strong);border-radius:11px;padding:16px;color:#8ee9cb;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem;line-height:1.6;resize:vertical}
+  .admin-export p{font-size:.8rem;color:var(--muted);margin-bottom:10px}
+
+  /* Honeypot anti-spam Netlify */
+  .netlify-honeypot { position: absolute; left: -9999px; opacity: 0; height: 0; width: 0; overflow: hidden; }
+
+  @media (max-width:980px){
+    .hero{grid-template-columns:1fr;gap:44px;padding-top:56px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .track-grid,.demande-grid,.contact-grid{grid-template-columns:1fr}
+    .services{grid-template-columns:1fr 1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .nav-links{display:none}
+    .amort-summary{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:640px){
+    .stats{grid-template-columns:1fr 1fr}
+    .services{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr}
+    .cta{padding:40px 24px}
+    .input-row{flex-direction:column}
+    .input-row button{width:100%;justify-content:center}
+    .nav-cta .btn-ghost{display:none}
+    .stat b{font-size:1.35rem}
+    .admin-panel{padding:20px}
+    .admin-fields,.admin-add-form .admin-fields,.admin-settings .admin-fields{grid-template-columns:1fr}
+    .field-row{grid-template-columns:1fr}
+    .amort-summary{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="brand">
+      <span class="brand-mark">M</span>
+      <span>Meridian Capital<small>INVESTMENT BANK</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#suivi">Suivi de transfert</a>
+      <a href="#demande">Demande</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <button type="button" class="btn btn-ghost" id="navLoginBtn">Connexion</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div>
+      <span class="pill"><span class="dot-live"></span> Transferts suivis en temps réel</span>
+      <h1>La banque d'investissement <em>100 % en ligne</em> pour vos flux financiers.</h1>
+      <p class="lead">
+        Financement de projets, gestion de portefeuille et transferts vers vos comptes clients —
+        exécutés en toute sécurité, avec un suivi de bout en bout, du débit à la réception.
+      </p>
+      <div class="hero-actions">
+        <a href="#suivi" class="btn btn-primary">
+          Suivre un transfert
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#demande" class="btn btn-ghost">Faire une demande</a>
+      </div>
+      <div class="hero-trust">
+        <span><i class="check">✓</i> Agrément ACPR &amp; PSAN</span>
+        <span><i class="check">✓</i> Fonds garantis jusqu'à 100 000 €</span>
+        <span><i class="check">✓</i> Conformité KYC / AML</span>
+      </div>
+    </div>
+
+    <aside class="hero-card" aria-label="Aperçu du compte">
+      <div class="hc-top">
+        <div>
+          <div class="hc-label">Solde disponible</div>
+          <div class="hc-balance">248 930,50 <small>€</small></div>
+        </div>
+        <span class="hc-badge">+4,82 %</span>
+      </div>
+      <svg class="spark" viewBox="0 0 320 80" preserveAspectRatio="none" height="80" width="100%" aria-hidden="true">
+        <defs>
+          <linearGradient id="gSpark" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#00d9a3" stop-opacity=".38"/>
+            <stop offset="100%" stop-color="#00d9a3" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M0,62 L30,54 L60,58 L90,42 L120,47 L150,33 L180,38 L210,24 L240,29 L270,16 L300,20 L320,9 L320,80 L0,80 Z" fill="url(#gSpark)"/>
+        <path d="M0,62 L30,54 L60,58 L90,42 L120,47 L150,33 L180,38 L210,24 L240,29 L270,16 L300,20 L320,9" fill="none" stroke="#00d9a3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="hc-rows">
+        <div class="hc-row">
+          <div><b>TRF-2025-8842</b><span>Amina Diallo · 12 500,00 €</span></div>
+          <span class="tag tag-run">En cours</span>
+        </div>
+        <div class="hc-row">
+          <div><b>TRF-2025-7710</b><span>Groupe Novatech · 48 200,00 €</span></div>
+          <span class="tag tag-ok">Crédité</span>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="stats" aria-label="Chiffres clés">
+    <div class="stat"><b>4,2 Md€</b><span>Actifs sous gestion</span></div>
+    <div class="stat"><b>18 400+</b><span>Comptes clients actifs</span></div>
+    <div class="stat"><b>99,97 %</b><span>Transferts exécutés à l'heure</span></div>
+    <div class="stat"><b>&lt; 2 h</b><span>Délai moyen de validation</span></div>
+  </section>
+
+  <section class="section" id="suivi">
+    <div class="section-head">
+      <span class="eyebrow">Suivi en temps réel</span>
+      <h2>Suivez chaque euro jusqu'au compte de votre client</h2>
+      <p>Saisissez le <b>code de suivi</b> qui vous a été fourni par votre conseiller Meridian Capital pour consulter le statut et la progression de votre transfert.</p>
+    </div>
+
+    <div class="track-grid">
+      <form class="card track-form" id="trackForm" novalidate>
+        <div class="field-group">
+          <label for="code">Code de suivi <span class="req">*</span></label>
+          <div class="input-row">
+            <input id="code" name="code" type="text" placeholder="Ex. XK7M-9P2Q" autocomplete="off" spellcheck="false" maxlength="20" required>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="ref">Référence de transfert <span class="req">*</span></label>
+          <div class="input-row">
+            <input id="ref" name="ref" type="text" placeholder="Ex. TRF-2025-8842" autocomplete="off" spellcheck="false" required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:6px">
+          Suivre votre transfert
+        </button>
+        <p class="hint">
+          <b>Code + référence obligatoires</b> — fournis par votre conseiller Meridian Capital.<br>
+          <button type="button" class="link-btn" id="demoBtn">Voir un exemple de remplissage</button>
+        </p>
+        <div class="track-error" id="trackError" hidden role="alert"></div>
+        <ul class="facts">
+          <li><span class="ico">🔑</span><span>Le <b>code de suivi</b> vous est communiqué par l'administrateur</span></li>
+          <li><span class="ico">🔒</span><span>Chaque étape est <b>horodatée et infalsifiable</b></span></li>
+          <li><span class="ico">📩</span><span>Notification e-mail et SMS à chaque changement d'état</span></li>
+        </ul>
+      </form>
+
+      <div class="card track-result" id="trackResult" aria-live="polite">
+        <div class="empty-state">
+          <div class="big">🔍</div>
+          <h4>Aucun transfert affiché</h4>
+          <p>Les informations du client s'afficheront automatiquement après saisie du code de suivi, de la référence et clic sur « Suivre ».</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="section-head">
+      <span class="eyebrow">Nos services</span>
+      <h2>Un partenaire unique pour financer et faire circuler vos capitaux</h2>
+      <p>De la levée de fonds au paiement transfrontalier, nos équipes et notre plateforme couvrent l'ensemble de votre chaîne financière.</p>
+    </div>
+    <div class="services">
+      <article class="svc"><div class="icon">📈</div><h3>Investissement &amp; portefeuille</h3><p>Allocation pilotée par nos analystes : actions, obligations, private equity et actifs réels, avec reporting quotidien.</p></article>
+      <article class="svc"><div class="icon">🏦</div><h3>Financement de projets</h3><p>Crédit d'investissement, lignes de trésorerie et financement d'acquisition avec une réponse de principe en 48 h.</p></article>
+      <article class="svc"><div class="icon">🌍</div><h3>Transferts internationaux</h3><p>Virements SEPA instantanés et SWIFT vers plus de 90 pays, avec suivi étape par étape jusqu'au compte bénéficiaire.</p></article>
+      <article class="svc"><div class="icon">🧾</div><h3>Comptes clients sécurisés</h3><p>Comptes de cantonnement dédiés, rapprochement automatique et export comptable pour vos équipes financières.</p></article>
+      <article class="svc"><div class="icon">🛡️</div><h3>Conformité &amp; KYC</h3><p>Vérification d'identité, contrôle AML et scoring de risque intégrés à chaque ordre de virement.</p></article>
+      <article class="svc"><div class="icon">🤝</div><h3>Conseil sur mesure</h3><p>Un banquier privé dédié, disponible par visioconférence, pour structurer vos opérations les plus complexes.</p></article>
+    </div>
+  </section>
+
+  <section class="section" id="demande">
+    <div class="section-head">
+      <span class="eyebrow">Demande en ligne</span>
+      <h2>Demande d'investissement ou de financement</h2>
+      <p>Renseignez votre projet et visualisez immédiatement votre tableau d'amortissement. Aucun engagement, réponse de principe en 48 h.</p>
+    </div>
+
+    <div class="demande-grid">
+      <!-- ============================================================
+           FORMULAIRE DEMANDE — NETLIFY FORMS
+           name="demande" + data-netlify="true" + method="POST"
+           Redirection vers #demande?sent=demande après succès
+           ============================================================ -->
+      <form class="card" id="demandeForm" name="demande" method="POST" action="/?sent=demande#demande" data-netlify="true" data-netlify-honeypot="bot-field" novalidate>
+        <!-- Champ honeypot anti-spam Netlify (obligatoire) -->
+        <p class="netlify-honeypot">
+          <label>Ne pas remplir : <input name="bot-field"></label>
+        </p>
+        <!-- Champ obligatoire Netlify Forms -->
+        <input type="hidden" name="form-name" value="demande">
+
+        <div class="demande-success" id="demandeSuccess" hidden></div>
+
+        <div class="type-toggle" role="tablist">
+          <button type="button" class="type-btn active" data-type="financement">Financement</button>
+          <button type="button" class="type-btn" data-type="investissement">Investissement</button>
+        </div>
+        <input type="hidden" name="type_demande" id="demTypeHidden" value="financement">
+
+        <div class="field">
+          <label for="demName">Nom complet <span class="req">*</span></label>
+          <input id="demName" name="nom" type="text" placeholder="Prénom Nom" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="demEmail">Email <span class="req">*</span></label>
+          <input id="demEmail" name="email" type="email" placeholder="vous@exemple.com" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="demAmount">Montant souhaité (€) <span class="req">*</span></label>
+          <input id="demAmount" name="montant" type="number" min="1000" step="500" value="50000" required>
+        </div>
+        <div class="field field-row">
+          <div>
+            <label for="demRate">Taux annuel (%) <span class="req">*</span></label>
+            <input id="demRate" name="taux" type="number" min="0" max="30" step="0.1" value="4.5" required>
+          </div>
+          <div>
+            <label for="demMonths">Durée (mois) <span class="req">*</span></label>
+            <input id="demMonths" name="duree" type="number" min="1" max="360" step="1" value="60" required>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:6px">
+          Envoyer ma demande
+        </button>
+        <p class="hint" style="margin-top:14px">Les résultats du tableau ci-contre sont donnés à titre indicatif.</p>
+      </form>
+
+      <div class="card">
+        <div class="amort-summary" id="amortSummary"></div>
+        <div class="amort-scroll">
+          <table class="amort-table" id="amortTable">
+            <thead>
+              <tr>
+                <th>Mois</th>
+                <th>Mensualité</th>
+                <th>Capital</th>
+                <th>Intérêts</th>
+                <th>Capital restant</th>
+              </tr>
+            </thead>
+            <tbody id="amortBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Ouvrez votre compte en 8 minutes</h2>
+    <p>Vérification d'identité 100 % en ligne, sans rendez-vous. Vous accédez immédiatement au suivi de vos transferts.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn btn-primary">Démarrer maintenant</a>
+      <a href="#contact" class="btn btn-ghost">Parler à un conseiller</a>
+    </div>
+  </section>
+</main>
+
+<!-- ============================================================
+     SECTION CONTACT — NETLIFY FORMS
+     ============================================================ -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Contact</span>
+      <h2>Parlons de votre projet</h2>
+      <p>Une question ? Un conseiller Meridian Capital vous répond sous 24 h ouvrées. Renseignez le formulaire ci-dessous.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-info-item">
+          <span class="ico">📍</span>
+          <div>
+            <h5>Siège social</h5>
+            <p>24 rue de la Bourse<br>75002 Paris, France</p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <span class="ico">✉️</span>
+          <div>
+            <h5>Email</h5>
+            <p>contact@meridian-capital.fr</p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <span class="ico">📞</span>
+          <div>
+            <h5>Téléphone</h5>
+            <p>+33 1 84 80 00 00<br>Lun–Ven · 9h–18h</p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <span class="ico">🔒</span>
+          <div>
+            <h5>Confidentialité</h5>
+            <p>Vos données sont chiffrées et traitées conformément au RGPD.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulaire de contact — Netlify Forms -->
+      <form class="card" id="contactForm" name="contact" method="POST" action="/?sent=contact#contact" data-netlify="true" data-netlify-honeypot="bot-field" novalidate>
+        <p class="netlify-honeypot">
+          <label>Ne pas remplir : <input name="bot-field"></label>
+        </p>
+        <input type="hidden" name="form-name" value="contact">
+
+        <div class="contact-success" id="contactSuccess" hidden></div>
+
+        <div class="field">
+          <label for="contactName">Nom complet <span class="req">*</span></label>
+          <input id="contactName" name="nom" type="text" placeholder="Prénom Nom" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="contactEmail">Email <span class="req">*</span></label>
+          <input id="contactEmail" name="email" type="email" placeholder="vous@exemple.com" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="contactPhone">Téléphone</label>
+          <input id="contactPhone" name="telephone" type="tel" placeholder="+33 6 12 34 56 78" autocomplete="tel">
+        </div>
+        <div class="field">
+          <label for="contactSubject">Sujet <span class="req">*</span></label>
+          <input id="contactSubject" name="sujet" type="text" placeholder="Objet de votre message" required>
+        </div>
+        <div class="field">
+          <label for="contactMessage">Message <span class="req">*</span></label>
+          <textarea id="contactMessage" name="message" placeholder="Décrivez votre demande…" required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:6px">
+          Envoyer le message
+        </button>
+        <p class="hint" style="margin-top:14px">En envoyant ce formulaire, vous acceptez que vos données soient traitées pour vous recontacter.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a href="#" class="brand">
+          <span class="brand-mark">M</span>
+          <span>Meridian Capital<small>INVESTMENT BANK</small></span>
+        </a>
+        <p>Banque d'investissement et de financement en ligne agréée. Siège : 24 rue de la Bourse, 75002 Paris.</p>
+      </div>
+      <div class="foot-col">
+        <h6>Produits</h6>
+        <a href="#">Investissement</a><a href="#">Financement</a><a href="#suivi">Suivi de transfert</a><a href="#">Comptes clients</a>
+      </div>
+      <div class="foot-col">
+        <h6>Ressources</h6>
+        <a href="#demande">Faire une demande</a><a href="#">Tarifs</a><a href="#">Documentation API</a><a href="#">Centre d'aide</a>
+      </div>
+      <div class="foot-col">
+        <h6>Légal</h6>
+        <a href="#">Mentions légales</a><a href="#">RGPD</a><a href="#">Conditions générales</a><a href="#">Sécurité</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2025 Meridian Capital — tout droit reservé.</span>
+      <span>Les données affichées sont chiffrées et protégées..</span>
+    </div>
+  </div>
+</footer>
+
+<div class="admin-overlay" id="adminOverlay" hidden>
+  <div class="admin-panel" id="adminLoginPanel" style="max-width:420px">
+    <div class="admin-head">
+      <div>
+        <h2>🔐 Accès administrateur</h2>
+        <p>Identifiez-vous pour accéder au tableau de bord.</p>
+      </div>
+      <button class="admin-close" id="loginClose" aria-label="Fermer">✕</button>
+    </div>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="loginUser">Identifiant <span class="req">*</span></label>
+        <input id="loginUser" type="text" autocomplete="username" placeholder="Votre identifiant" required>
+      </div>
+      <div class="field">
+        <label for="loginPass">Mot de passe <span class="req">*</span></label>
+        <input id="loginPass" type="password" autocomplete="current-password" placeholder="Votre mot de passe" required>
+      </div>
+      <div class="track-error" id="loginError" hidden role="alert"></div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:6px">
+        Se connecter
+      </button>
+    </form>
+  </div>
+
+  <div class="admin-panel" id="adminDashboard" hidden>
+    <div class="admin-head">
+      <div>
+        <h2>⚙ Tableau de bord administrateur</h2>
+        <p>Générez et communiquez un <b>code de suivi</b> unique à chaque client, puis partagez-lui la référence du transfert.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-shrink:0;align-items:center">
+        <button class="btn btn-ghost btn-sm" id="adminLogout" style="height:36px">Déconnexion</button>
+        <button class="admin-close" id="adminClose" aria-label="Fermer">✕</button>
+      </div>
+    </div>
+
+    <div class="admin-note">
+      <b>Rappel :</b> le client a besoin de <b>2 informations</b> pour suivre son transfert :<br>
+      ① la <b>référence</b> — ② le <b>code de suivi</b>.<br>
+      La progression côté client <b>démarre toujours à 0%</b> et monte étape par étape.
+    </div>
+
+    <div class="admin-settings">
+      <h4>⏱ Paramètres globaux de progression</h4>
+      <div class="admin-fields">
+        <div>
+          <label>Délai initial (ms)</label>
+          <input type="number" id="setDelay" min="0" step="500" value="5000">
+        </div>
+        <div>
+          <label>Intervalle (ms)</label>
+          <input type="number" id="setStepMs" min="200" step="500" value="5000">
+        </div>
+        <div>
+          <label>Incrément (%)</label>
+          <input type="number" id="setStepSize" min="1" max="50" step="1" value="1">
+        </div>
+      </div>
+      <p class="note">La barre <b>repart toujours de 0%</b> à chaque consultation.</p>
+    </div>
+
+    <div class="admin-toolbar">
+      <button class="btn btn-primary btn-sm" id="adminAdd">+ Nouveau transfert</button>
+      <button class="btn btn-ghost btn-sm" id="adminExport">⬇ Exporter JSON</button>
+      <button class="btn btn-danger btn-sm" id="adminReset">↺ Réinitialiser</button>
+    </div>
+
+    <div class="admin-add-form" id="adminAddForm" hidden>
+      <h4>Nouveau transfert</h4>
+      <div class="admin-fields">
+        <div><label>Référence *</label><input id="newRef" placeholder="TRF-2025-XXXX" autocomplete="off" required></div>
+        <div><label>Code de suivi (auto)</label><input id="newCode" placeholder="XK7M-9P2Q" autocomplete="off" readonly style="color:var(--gold);font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-align:center;font-weight:800"></div>
+        <div><label>Client *</label><input id="newClient" placeholder="Nom du bénéficiaire" required></div>
+        <div><label>Montant *</label><input id="newAmount" placeholder="12 500,00 €" required></div>
+        <div><label>Date *</label><input id="newDate" placeholder="14 mars 2025" required></div>
+        <div><label>Compte *</label><input id="newAccount" placeholder="FR76 3000 4000 0312 3456 7890 482" required></div>
+        <div class="full"><label>Banque / émetteur *</label><input id="newBank" placeholder="Meridian Capital → BNP Paribas" required></div>
+      </div>
+      <div class="admin-progress" style="margin-bottom:14px">
+        <span class="lbl">Progression finale</span>
+        <input type="range" id="newProgress" min="0" max="100" value="0">
+        <input type="number" id="newProgressNum" min="0" max="100" value="0">
+        <span class="pct">%</span>
+      </div>
+      <div class="admin-add-actions">
+        <button class="btn btn-primary btn-sm" id="adminAddConfirm">Créer le transfert</button>
+        <button class="btn btn-ghost btn-sm" id="adminAddCancel">Annuler</button>
+      </div>
+    </div>
+
+    <div class="admin-list" id="adminList"></div>
+
+    <div class="admin-export" id="adminExportArea" hidden>
+      <p>Copiez le bloc ci-dessous et remplacez <b>DEFAULT_TRANSFERS</b> dans le script.</p>
+      <textarea id="adminExportText" readonly></textarea>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================================================================
+   ⚙️  CONFIGURATION
+   ================================================================ */
+
+const ADMIN_USER = 'admin';
+const ADMIN_PASS = 'Meridian2025!';
+const AUTH_SESSION_KEY = 'meridian_admin_auth';
+
+const DATA_VERSION = 4;
+
+const DEFAULT_PROGRESS_DELAY_MS = 5000;
+const DEFAULT_PROGRESS_STEP_MS  = 5000;
+const DEFAULT_PROGRESS_STEP     = 1;
+
+const DEFAULT_TRANSFERS = {
+  'TRF-2025-8842': {
+    code: 'XK7M-9P2Q', client: 'Amina Diallo',
+    account: 'FR76 3000 4000 0312 3456 7890 482',
+    amount: '12 500,00 €', date: '14 mars 2025',
+    bank: 'Meridian Capital → BNP Paribas (Paris)', progress: 62
+  },
+  'TRF-2025-7710': {
+    code: 'AB3F-7T1L', client: 'Groupe Novatech SAS',
+    account: 'FR14 2004 1010 0505 0001 3M02 606',
+    amount: '48 200,00 €', date: '11 mars 2025',
+    bank: 'Meridian Capital → Société Générale (Lyon)', progress: 100
+  },
+  'TRF-2025-9027': {
+    code: 'QZ8N-4K6W', client: 'Société Lumen',
+    account: 'FR33 3000 2005 0000 0123 4567 890',
+    amount: '7 850,00 €', date: '16 mars 2025',
+    bank: 'Meridian Capital → Crédit Agricole (Lille)', progress: 25
+  }
+};
+
+const STEP_LABELS = [
+  'Ordre de transfert enregistré',
+  'Contrôle conformité (KYC / AML)',
+  'Débit du compte émetteur',
+  'Transfert interbancaire en cours',
+  'Crédit sur le compte client'
+];
+const STEP_RANGES = [[0,20],[20,40],[40,60],[60,80],[80,100]];
+
+const STORAGE_KEY = 'meridian_transfers_v4';
+const STORAGE_VER = STORAGE_KEY + '_version';
+const PROGRESS_SETTINGS_KEY = 'meridian_progress_settings';
+
+const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function generateCode(){
+  function block(){
+    let s = '';
+    for (let i = 0; i < 4; i++) s += CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)];
+    return s;
+  }
+  let code, guard = 0;
+  do { code = block() + '-' + block(); guard++; }
+  while (Object.values(TRANSFERS).some(t => t.code === code) && guard < 50);
+  return code;
+}
+
+function isAuthed(){
+  try { return localStorage.getItem(AUTH_SESSION_KEY) === '1'; } catch(e){ return false; }
+}
+function setAuthed(v){
+  try {
+    if (v) localStorage.setItem(AUTH_SESSION_KEY, '1');
+    else   localStorage.removeItem(AUTH_SESSION_KEY);
+  } catch(e){}
+  updateNavLoginBtn();
+}
+function updateNavLoginBtn(){
+  const btn = document.getElementById('navLoginBtn');
+  if (!btn) return;
+  btn.textContent = isAuthed() ? '⚙ Dashboard' : 'Connexion';
+}
+
+function deepClone(o){ return JSON.parse(JSON.stringify(o)); }
+function loadTransfers(){
+  try {
+    const savedVer = parseInt(localStorage.getItem(STORAGE_VER) || '0', 10);
+    if (savedVer === DATA_VERSION){
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) return JSON.parse(saved);
+    }
+  } catch(e){}
+  localStorage.setItem(STORAGE_VER, String(DATA_VERSION));
+  return deepClone(DEFAULT_TRANSFERS);
+}
+function saveTransfers(){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(TRANSFERS)); } catch(e){}
+}
+
+let TRANSFERS = loadTransfers();
+let currentRef = null;
+
+function getProgressSettings(){
+  try {
+    const raw = localStorage.getItem(PROGRESS_SETTINGS_KEY);
+    if (raw){
+      const s = JSON.parse(raw);
+      return {
+        delay: Math.max(0, Number(s.delay) || DEFAULT_PROGRESS_DELAY_MS),
+        stepMs: Math.max(200, Number(s.stepMs) || DEFAULT_PROGRESS_STEP_MS),
+        stepSize: Math.max(1, Number(s.stepSize) || DEFAULT_PROGRESS_STEP)
+      };
+    }
+  } catch(e){}
+  return { delay: DEFAULT_PROGRESS_DELAY_MS, stepMs: DEFAULT_PROGRESS_STEP_MS, stepSize: DEFAULT_PROGRESS_STEP };
+}
+function saveProgressSettings(s){
+  try { localStorage.setItem(PROGRESS_SETTINGS_KEY, JSON.stringify(s)); } catch(e){}
+}
+
+/* ================================================================
+   ANIMATION DE LA BARRE + ÉTAPES
+   ================================================================ */
+let progressTimer = null, progressInterval = null;
+function stopProgressAnimation(){
+  if (progressTimer)    { clearTimeout(progressTimer);    progressTimer = null; }
+  if (progressInterval) { clearInterval(progressInterval); progressInterval = null; }
+}
+function stepStatesFromDisplay(displayed){
+  const p = Math.max(0, Math.min(100, Number(displayed) || 0));
+  return STEP_RANGES.map(([min, max]) => {
+    if (p >= max) return 'done';
+    if (p >= min) return 'active';
+    return 'pending';
+  });
+}
+function updateStepStates(displayed){
+  const states = stepStatesFromDisplay(displayed);
+  const lis = document.querySelectorAll('#stepList .step');
+  lis.forEach((li, i) => {
+    li.classList.remove('done', 'active', 'pending');
+    li.classList.add(states[i]);
+    const node = li.querySelector('.node');
+    if (node) node.textContent = states[i] === 'done' ? '✓' : (states[i] === 'active' ? '•' : '');
+    const when = li.querySelector('.when');
+    if (when){
+      if (states[i] === 'done')        when.textContent = 'Validé';
+      else if (states[i] === 'active') when.textContent = 'En cours de traitement…';
+      else                             when.textContent = 'En attente';
+    }
+  });
+}
+function animateProgressBar(targetProgress){
+  stopProgressAnimation();
+  const fill  = document.getElementById('progressFill');
+  const label = document.getElementById('progressLabel');
+  if (!fill || !label) return;
+  const target = Math.max(0, Math.min(100, Number(targetProgress) || 0));
+  const cfg = getProgressSettings();
+  const step = Math.max(1, cfg.stepSize);
+  const ms   = Math.max(200, cfg.stepMs);
+  const delay = Math.max(0, cfg.delay);
+  let current = 0;
+  fill.style.width = '0%';
+  label.textContent = '0 %';
+  updateStepStates(0);
+  if (target <= 0) return;
+  progressTimer = setTimeout(() => {
+    current = Math.min(step, target);
+    fill.style.width = current + '%';
+    label.textContent = current + ' %';
+    updateStepStates(current);
+    if (current >= target){ progressTimer = null; return; }
+    progressInterval = setInterval(() => {
+      current = Math.min(current + step, target);
+      fill.style.width = current + '%';
+      label.textContent = current + ' %';
+      updateStepStates(current);
+      if (current >= target) stopProgressAnimation();
+    }, ms);
+  }, delay);
+}
+
+/* ================================================================
+   RENDU
+   ================================================================ */
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => (
+  { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]
+));
+function maskAccount(acc){
+  const parts = String(acc || '').split(' ').filter(Boolean);
+  if (parts.length < 2) return esc(acc);
+  return parts.map((p, i) => i < parts.length - 1 ? '••••' : p).join(' ');
+}
+function renderTransfer(ref, data){
+  const targetProgress = Math.max(0, Math.min(100, Number(data.progress) || 0));
+  const isDone = targetProgress >= 100;
+  const stepsHTML = STEP_LABELS.map((label, i) => `
+    <li class="step pending" data-step-index="${i}">
+      <span class="node"></span>
+      <h5>${esc(label)}</h5>
+      <span class="when">En attente</span>
+    </li>
+  `).join('');
+  result.innerHTML = `
+    <div class="res-head">
+      <div>
+        <div class="res-ref">Référence ${esc(ref)}</div>
+        <div class="res-amount">${esc(data.amount)}</div>
+        <div class="res-meta">
+          Bénéficiaire : <b>${esc(data.client)}</b><br>
+          Compte : <b>${maskAccount(data.account)}</b><br>
+          Émetteur : ${esc(data.bank)}
+        </div>
+      </div>
+      <span class="status-pill ${isDone ? 'done' : ''}" id="statusPill">
+        ${isDone ? '✓ Transfert crédité' : '● En cours de traitement'}
+      </span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span>Progression du transfert</span>
+        <b id="progressLabel">0 %</b>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+    <ul class="timeline" id="stepList">${stepsHTML}</ul>
+    <div class="res-foot">
+      <span>Dernière mise à jour : ${esc(data.date)}</span>
+      <button type="button" id="copyRef">Copier la référence</button>
+    </div>
+  `;
+  animateProgressBar(targetProgress);
+  const copyBtn = document.getElementById('copyRef');
+  if (copyBtn){
+    copyBtn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(ref); copyBtn.textContent = 'Référence copiée ✓'; }
+      catch { copyBtn.textContent = ref; }
+      setTimeout(() => { copyBtn.textContent = 'Copier la référence'; }, 2000);
+    });
+  }
+}
+
+/* ================================================================
+   RECHERCHE
+   ================================================================ */
+const form      = document.getElementById('trackForm');
+const inputRef  = document.getElementById('ref');
+const inputCode = document.getElementById('code');
+const result    = document.getElementById('trackResult');
+const errorBox  = document.getElementById('trackError');
+const demoBtn   = document.getElementById('demoBtn');
+
+function clearInvalid(){ inputRef.classList.remove('invalid'); inputCode.classList.remove('invalid'); }
+function markInvalid(el){ if (el) el.classList.add('invalid'); }
+function showError(msg){ errorBox.textContent = msg; errorBox.hidden = false; }
+function hideError(){ errorBox.hidden = true; }
+
+function search(refValue, codeValue){
+  clearInvalid(); hideError();
+  const ref  = String(refValue  || '').trim().toUpperCase();
+  const code = String(codeValue || '').trim().toUpperCase();
+  let hasError = false, messages = [];
+  if (!code){ messages.push('le code de suivi'); markInvalid(inputCode); hasError = true; }
+  if (!ref) { messages.push('la référence de transfert'); markInvalid(inputRef); hasError = true; }
+  if (hasError){ showError('Veuillez renseigner ' + messages.join(' et ') + '.'); return; }
+  const data = TRANSFERS[ref];
+  if (!data){ markInvalid(inputRef); showError(`Aucun transfert trouvé pour la référence « ${ref} ».`); return; }
+  if (String(data.code || '').toUpperCase() !== code){ markInvalid(inputCode); showError(`Le code de suivi ne correspond pas à la référence « ${ref} ».`); return; }
+  currentRef = ref;
+  renderTransfer(ref, data);
+}
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  stopProgressAnimation();
+  search(inputRef.value, inputCode.value);
+});
+inputRef.addEventListener('input', () => inputRef.classList.remove('invalid'));
+inputCode.addEventListener('input', () => inputCode.classList.remove('invalid'));
+demoBtn.addEventListener('click', () => {
+  inputCode.value = 'XK7M-9P2Q';
+  inputRef.value  = 'TRF-2025-8842';
+  clearInvalid(); hideError(); inputCode.focus();
+});
+
+/* ================================================================
+   DEMANDE — logique d'amortissement (pas d'interception submit)
+   ================================================================ */
+const demandeForm = document.getElementById('demandeForm');
+const demAmount   = document.getElementById('demAmount');
+const demRate     = document.getElementById('demRate');
+const demMonths   = document.getElementById('demMonths');
+const amortSummary = document.getElementById('amortSummary');
+const amortBody    = document.getElementById('amortBody');
+const demTypeHidden = document.getElementById('demTypeHidden');
+
+let demandeType = 'financement';
+document.querySelectorAll('.type-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    demandeType = btn.dataset.type;
+    if (demTypeHidden) demTypeHidden.value = demandeType;
+    updateAmortPreview();
+  });
+});
+
+function fmtEuro(n){
+  return n.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+}
+function fmtNum(n){
+  return n.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function computeAmortization(principal, annualRate, months){
+  const r = annualRate / 100 / 12;
+  let monthlyPayment;
+  if (r === 0){ monthlyPayment = principal / months; }
+  else {
+    const pow = Math.pow(1 + r, months);
+    monthlyPayment = principal * r * pow / (pow - 1);
+  }
+  const rows = [];
+  let balance = principal, totalInterest = 0;
+  for (let i = 1; i <= months; i++){
+    const interest = balance * r;
+    const principalPart = monthlyPayment - interest;
+    balance = Math.max(0, balance - principalPart);
+    totalInterest += interest;
+    rows.push({ month: i, payment: monthlyPayment, principal: principalPart, interest, balance });
+  }
+  return { monthlyPayment, totalInterest, totalPayment: monthlyPayment * months, rows };
+}
+
+let amortTimer = null;
+function updateAmortPreview(){
+  if (amortTimer) clearTimeout(amortTimer);
+  amortTimer = setTimeout(doAmortPreview, 200);
+}
+function doAmortPreview(){
+  const amount = parseFloat(demAmount.value) || 0;
+  const rate   = parseFloat(demRate.value) || 0;
+  const months = parseInt(demMonths.value, 10) || 0;
+  if (amount <= 0 || months <= 0){
+    amortSummary.innerHTML = '';
+    amortBody.innerHTML = '<tr><td colspan="5" class="amort-empty">Renseignez un montant et une durée valides.</td></tr>';
+    return;
+  }
+  if (months > 600){
+    amortBody.innerHTML = '<tr><td colspan="5" class="amort-empty">Durée limitée à 600 mois.</td></tr>';
+    return;
+  }
+  const calc = computeAmortization(amount, rate, months);
+  const labels = demandeType === 'investissement'
+    ? { m: 'Versement mensuel', i: 'Total des intérêts', t: 'Total des versements' }
+    : { m: 'Mensualité', i: 'Total des intérêts', t: 'Total à rembourser' };
+  amortSummary.innerHTML = `
+    <div class="amort-sum-item"><div class="lbl">${labels.m}</div><div class="val">${fmtEuro(calc.monthlyPayment)}</div></div>
+    <div class="amort-sum-item"><div class="lbl">${labels.i}</div><div class="val">${fmtEuro(calc.totalInterest)}</div></div>
+    <div class="amort-sum-item"><div class="lbl">${labels.t}</div><div class="val">${fmtEuro(calc.totalPayment)}</div></div>
+  `;
+  const rows = calc.rows.slice(0, 600);
+  amortBody.innerHTML = rows.map(r => `
+    <tr>
+      <td>${r.month}</td>
+      <td>${fmtNum(r.payment)}</td>
+      <td>${fmtNum(r.principal)}</td>
+      <td>${fmtNum(r.interest)}</td>
+      <td>${fmtNum(r.balance)}</td>
+    </tr>
+  `).join('');
+}
+demAmount.addEventListener('input', updateAmortPreview);
+demRate.addEventListener('input',   updateAmortPreview);
+demMonths.addEventListener('input', updateAmortPreview);
+
+/* ================================================================
+   AFFICHAGE DU MESSAGE DE SUCCÈS APRÈS REDIRECTION NETLIFY
+   Netlify redirige vers /?sent=demande#demande ou /?sent=contact#contact
+   ================================================================ */
+(function handleNetlifySuccess(){
+  const params = new URLSearchParams(location.search);
+  const sent = params.get('sent');
+  if (sent === 'demande'){
+    const box = document.getElementById('demandeSuccess');
+    if (box){
+      box.innerHTML = '✓ <b>Votre demande a bien été envoyée.</b> Un conseiller Meridian Capital vous recontactera sous 48 h.';
+      box.hidden = false;
+    }
+  } else if (sent === 'contact'){
+    const box = document.getElementById('contactSuccess');
+    if (box){
+      box.innerHTML = '✓ <b>Votre message a bien été envoyé.</b> Nous vous répondrons sous 24 h ouvrées.';
+      box.hidden = false;
+    }
+  }
+})();
+
+document.addEventListener('DOMContentLoaded', () => { doAmortPreview(); });
+
+/* ================================================================
+   ADMIN
+   ================================================================ */
+const overlay         = document.getElementById('adminOverlay');
+const adminLoginPanel = document.getElementById('adminLoginPanel');
+const adminDashboard  = document.getElementById('adminDashboard');
+const loginForm       = document.getElementById('loginForm');
+const loginError      = document.getElementById('loginError');
+const adminList       = document.getElementById('adminList');
+const adminAddForm    = document.getElementById('adminAddForm');
+const adminExportArea = document.getElementById('adminExportArea');
+const adminExportText = document.getElementById('adminExportText');
+
+function openAdmin(){
+  overlay.hidden = false;
+  if (isAuthed()) showDashboard();
+  else            showLogin();
+  document.body.style.overflow = 'hidden';
+}
+function closeAdmin(){ overlay.hidden = true; document.body.style.overflow = ''; }
+function showLogin(){
+  adminLoginPanel.hidden = false;
+  adminDashboard.hidden  = true;
+  loginError.hidden      = true;
+  document.getElementById('loginUser').value = '';
+  document.getElementById('loginPass').value = '';
+  setTimeout(() => document.getElementById('loginUser').focus(), 60);
+}
+function showDashboard(){
+  adminLoginPanel.hidden = true;
+  adminDashboard.hidden  = false;
+  adminAddForm.hidden    = true;
+  adminExportArea.hidden = true;
+  renderAdminList();
+  loadProgressSettingsUI();
+}
+
+loginForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value;
+  if (!u || !p){ loginError.textContent = 'Identifiant et mot de passe obligatoires.'; loginError.hidden = false; return; }
+  if (u === ADMIN_USER && p === ADMIN_PASS){
+    setAuthed(true);
+    loginError.hidden = true;
+    showDashboard();
+  } else {
+    loginError.textContent = 'Identifiant ou mot de passe incorrect.';
+    loginError.hidden = false;
+    document.getElementById('loginPass').value = '';
+    document.getElementById('loginPass').focus();
+  }
+});
+
+document.getElementById('loginClose').addEventListener('click', closeAdmin);
+document.getElementById('adminClose').addEventListener('click', closeAdmin);
+document.getElementById('adminLogout').addEventListener('click', () => { setAuthed(false); showLogin(); });
+overlay.addEventListener('click', (e) => { if (e.target === overlay) closeAdmin(); });
+document.getElementById('navLoginBtn').addEventListener('click', () => { openAdmin(); });
+
+function checkAdminAccess(){ if (location.hash === '#admin') openAdmin(); }
+window.addEventListener('hashchange', checkAdminAccess);
+document.addEventListener('keydown', (e) => {
+  if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a'){ e.preventDefault(); openAdmin(); }
+  if (e.key === 'Escape' && !overlay.hidden) closeAdmin();
+});
+
+function loadProgressSettingsUI(){
+  const s = getProgressSettings();
+  document.getElementById('setDelay').value    = s.delay;
+  document.getElementById('setStepMs').value   = s.stepMs;
+  document.getElementById('setStepSize').value = s.stepSize;
+}
+['setDelay', 'setStepMs', 'setStepSize'].forEach(id => {
+  document.getElementById(id).addEventListener('input', () => {
+    saveProgressSettings({
+      delay:    parseFloat(document.getElementById('setDelay').value)    || 0,
+      stepMs:   parseFloat(document.getElementById('setStepMs').value)   || 200,
+      stepSize: parseFloat(document.getElementById('setStepSize').value) || 1
+    });
+  });
+});
+
+function renderAdminList(){
+  const refs = Object.keys(TRANSFERS);
+  if (!refs.length){
+    adminList.innerHTML = '<p style="color:var(--muted);font-size:.88rem">Aucun transfert.</p>';
+    return;
+  }
+  adminList.innerHTML = refs.map(ref => {
+    const t = TRANSFERS[ref];
+    const p = Math.max(0, Math.min(100, Number(t.progress) || 0));
+    const code = t.code || '(non défini)';
+    return `
+      <div class="admin-item" data-ref="${esc(ref)}">
+        <div class="admin-item-head">
+          <input class="admin-ref" value="${esc(ref)}" aria-label="Référence">
+          <button class="admin-del" title="Supprimer" data-ref="${esc(ref)}">🗑</button>
+        </div>
+        <div class="admin-code-row">
+          <label>Code de suivi client</label>
+          <input class="admin-code" value="${esc(code)}" data-ref="${esc(ref)}" maxlength="9" aria-label="Code de suivi">
+          <button type="button" class="copy-code" data-copy="${esc(code)}" title="Copier">📋 Copier</button>
+          <button type="button" class="regen-code" data-ref="${esc(ref)}" title="Regénérer">⟳ Regénérer</button>
+        </div>
+        <div class="admin-fields">
+          <div><label>Client</label><input data-field="client" value="${esc(t.client || '')}"></div>
+          <div><label>Montant</label><input data-field="amount" value="${esc(t.amount || '')}"></div>
+          <div><label>Date</label><input data-field="date" value="${esc(t.date || '')}"></div>
+          <div><label>Compte</label><input data-field="account" value="${esc(t.account || '')}"></div>
+          <div class="full"><label>Banque / émetteur</label><input data-field="bank" value="${esc(t.bank || '')}"></div>
+        </div>
+        <div class="admin-progress">
+          <span class="lbl">Progression finale</span>
+          <input type="range" min="0" max="100" value="${p}" class="admin-range" data-ref="${esc(ref)}">
+          <input type="number" min="0" max="100" value="${p}" class="admin-number" data-ref="${esc(ref)}">
+          <span class="pct">%</span>
+        </div>
+      </div>`;
+  }).join('');
+
+  adminList.querySelectorAll('.admin-item').forEach(item => {
+    const ref = item.dataset.ref;
+    item.querySelectorAll('.admin-fields input').forEach(inp => {
+      inp.addEventListener('input', () => {
+        TRANSFERS[ref][inp.dataset.field] = inp.value;
+        saveTransfers(); refreshCurrent();
+      });
+    });
+    const codeInput = item.querySelector('.admin-code');
+    codeInput.addEventListener('blur', () => {
+      let v = codeInput.value.trim().toUpperCase();
+      if (/^[A-Z0-9]{8}$/.test(v)) v = v.slice(0,4) + '-' + v.slice(4);
+      if (!/^[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(v)){
+        alert('Format du code invalide. Ex. XK7M-9P2Q.');
+        codeInput.value = TRANSFERS[ref].code || '';
+        return;
+      }
+      const exists = Object.entries(TRANSFERS).some(([r, t]) => r !== ref && String(t.code).toUpperCase() === v);
+      if (exists){ alert('Ce code est déjà utilisé.'); codeInput.value = TRANSFERS[ref].code || ''; return; }
+      TRANSFERS[ref].code = v; codeInput.value = v; saveTransfers();
+    });
+    const copyBtn = item.querySelector('.copy-code');
+    copyBtn.addEventListener('click', async () => {
+      const code = TRANSFERS[ref].code || '';
+      try { await navigator.clipboard.writeText(code); copyBtn.textContent = '✓ Copié'; }
+      catch { copyBtn.textContent = code; }
+      setTimeout(() => { copyBtn.textContent = '📋 Copier'; }, 1600);
+    });
+    const regenBtn = item.querySelector('.regen-code');
+    regenBtn.addEventListener('click', () => {
+      if (!confirm(`Générer un nouveau code pour ${ref} ?`)) return;
+      TRANSFERS[ref].code = generateCode();
+      saveTransfers(); renderAdminList();
+    });
+    const range  = item.querySelector('.admin-range');
+    const number = item.querySelector('.admin-number');
+    function applyProgress(val){
+      const v = Math.max(0, Math.min(100, Number(val) || 0));
+      range.value = v; number.value = v;
+      TRANSFERS[ref].progress = v;
+      saveTransfers(); refreshCurrent();
+    }
+    range.addEventListener('input',  () => applyProgress(range.value));
+    number.addEventListener('input', () => applyProgress(number.value));
+    const refInput = item.querySelector('.admin-ref');
+    refInput.addEventListener('blur', () => {
+      const newRef = refInput.value.trim().toUpperCase();
+      if (!newRef || newRef === ref) { refInput.value = ref; return; }
+      if (TRANSFERS[newRef]) { alert('Cette référence existe déjà.'); refInput.value = ref; return; }
+      TRANSFERS[newRef] = TRANSFERS[ref];
+      delete TRANSFERS[ref];
+      if (currentRef === ref) currentRef = newRef;
+      saveTransfers(); renderAdminList(); refreshCurrent();
+    });
+    item.querySelector('.admin-del').addEventListener('click', () => {
+      if (!confirm(`Supprimer ${ref} ?`)) return;
+      delete TRANSFERS[ref];
+      if (currentRef === ref) currentRef = null;
+      saveTransfers(); renderAdminList();
+      if (!currentRef){
+        result.innerHTML = `
+          <div class="empty-state">
+            <div class="big">🔍</div>
+            <h4>Aucun transfert affiché</h4>
+            <p>Saisissez une autre référence.</p>
+          </div>`;
+      }
+    });
+  });
+}
+function refreshCurrent(){
+  if (currentRef && TRANSFERS[currentRef]) renderTransfer(currentRef, TRANSFERS[currentRef]);
+}
+
+document.getElementById('adminAdd').addEventListener('click', () => {
+  adminAddForm.hidden = false;
+  adminExportArea.hidden = true;
+  ['newRef','newClient','newAmount','newDate','newAccount','newBank'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('newCode').value = generateCode();
+  document.getElementById('newProgress').value = 0;
+  document.getElementById('newProgressNum').value = 0;
+  document.getElementById('newRef').focus();
+});
+const newRange = document.getElementById('newProgress');
+const newNum   = document.getElementById('newProgressNum');
+newRange.addEventListener('input', () => { newNum.value = newRange.value; });
+newNum.addEventListener('input',   () => { newRange.value = newNum.value; });
+document.getElementById('adminAddCancel').addEventListener('click', () => { adminAddForm.hidden = true; });
+document.getElementById('adminAddConfirm').addEventListener('click', () => {
+  const ref   = document.getElementById('newRef').value.trim().toUpperCase();
+  const code  = document.getElementById('newCode').value.trim().toUpperCase();
+  const cli   = document.getElementById('newClient').value.trim();
+  const amt   = document.getElementById('newAmount').value.trim();
+  const date  = document.getElementById('newDate').value.trim();
+  const acc   = document.getElementById('newAccount').value.trim();
+  const bank  = document.getElementById('newBank').value.trim();
+  if (!ref){ alert('La référence est obligatoire.'); return; }
+  if (!code || !/^[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(code)){ alert('Code de suivi invalide.'); return; }
+  if (!cli || !amt || !date || !acc || !bank){ alert('Tous les champs sont obligatoires.'); return; }
+  if (TRANSFERS[ref]){ alert('Cette référence existe déjà.'); return; }
+  if (Object.values(TRANSFERS).some(t => String(t.code).toUpperCase() === code)){
+    alert('Ce code est déjà utilisé.'); return;
+  }
+  TRANSFERS[ref] = {
+    code, client: cli, account: acc, amount: amt, date, bank,
+    progress: Math.max(0, Math.min(100, Number(newNum.value) || 0))
+  };
+  saveTransfers(); adminAddForm.hidden = true; renderAdminList();
+});
+document.getElementById('adminExport').addEventListener('click', () => {
+  adminExportArea.hidden = false; adminAddForm.hidden = true;
+  const json = 'const DEFAULT_TRANSFERS = ' + JSON.stringify(TRANSFERS, null, 2) + ';\n\n' +
+               '// ⚠ Augmentez DATA_VERSION (ex. : ' + (DATA_VERSION + 1) + ')';
+  adminExportText.value = json;
+  adminExportText.focus(); adminExportText.select();
+});
+document.getElementById('adminReset').addEventListener('click', () => {
+  if (!confirm("Effacer toutes les modifications locales ?")) return;
+  localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem(PROGRESS_SETTINGS_KEY);
+  localStorage.setItem(STORAGE_VER, String(DATA_VERSION));
+  TRANSFERS = deepClone(DEFAULT_TRANSFERS);
+  currentRef = null;
+  adminExportArea.hidden = true;
+  loadProgressSettingsUI(); renderAdminList();
+  result.innerHTML = `
+    <div class="empty-state">
+      <div class="big">↺</div>
+      <h4>Données réinitialisées</h4>
+      <p>Le site utilise de nouveau les données par défaut.</p>
+    </div>`;
+});
+
+updateNavLoginBtn();
+checkAdminAccess();
+</script>
+</body>
+</html>
